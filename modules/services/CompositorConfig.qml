@@ -207,7 +207,23 @@ QtObject {
         // Note: workspaceCommand is dynamically calculated based on current animations and orientation.
 
         console.log(`CompositorConfig: Applying ignorealpha: ${ignoreAlphaValue}, explicit: ${Config.compositor.blurExplicitIgnoreAlpha}`);
-        batchCommand += ` ; keyword layerrule noanim,quickshell ; keyword layerrule blur,quickshell ; keyword layerrule blurpopups,quickshell ; keyword layerrule ignorealpha ${ignoreAlphaValue},quickshell`;
+        batchCommand += ` ; keyword layerrule no_anim true,match:namespace quickshell`;
+        batchCommand += ` ; keyword layerrule blur true,match:namespace quickshell`;
+        batchCommand += ` ; keyword layerrule blur_popups true,match:namespace quickshell`;
+        batchCommand += ` ; keyword layerrule ignore_alpha ${ignoreAlphaValue},match:namespace quickshell`;
+        batchCommand += ` ; keyword layerrule blur true,match:namespace fabric`;
+        batchCommand += ` ; keyword layerrule ignore_alpha 0.40,match:namespace fabric`;
+        batchCommand += ` ; keyword layerrule no_anim true,match:namespace ambxst`;
+        batchCommand += ` ; keyword layerrule blur true,match:namespace ambxst`;
+        batchCommand += ` ; keyword layerrule blur_popups true,match:namespace ambxst`;
+        batchCommand += ` ; keyword layerrule ignore_alpha 0.50,match:namespace ambxst`;
+        batchCommand += ` ; keyword layerrule no_anim true,match:namespace overview`;
+        batchCommand += ` ; keyword layerrule blur true,match:namespace overview`;
+        batchCommand += ` ; keyword layerrule blur_popups true,match:namespace overview`;
+        batchCommand += ` ; keyword layerrule no_anim true,match:namespace presets`;
+        batchCommand += ` ; keyword layerrule blur true,match:namespace presets`;
+        batchCommand += ` ; keyword layerrule blur_popups true,match:namespace presets`;
+        batchCommand += ` ; keyword layerrule no_anim true,match:namespace selection`;
         console.log("CompositorConfig: Refreshing TOML via CompositorTomlWriter");
         CompositorTomlWriter.refresh();
     }

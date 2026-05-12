@@ -259,6 +259,12 @@ Rectangle {
             label: "Ambxst",
             section: 9,
             isIcon: false
+        },
+        {
+            icon: Icons.squaresFour,
+            label: "Addbxst",
+            section: 10,
+            isIcon: true
         }
     ]
 
@@ -595,7 +601,12 @@ Rectangle {
                 {
                     component: "ShellPanel.qml",
                     section: 9
+                },
+                {
+                    component: "AddonsPanel.qml",
+                    section: 10
                 }
+
             ]
 
             // Lazy-loaded panel using Loader

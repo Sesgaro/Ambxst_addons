@@ -342,8 +342,7 @@ Singleton {
         const ignoreAlphaValue = calculateIgnoreAlpha();
         toml += "\n[[layer_rules]]\n";
         toml += "namespace = \"quickshell\"\n";
-        toml += "ignore_alpha = true\n";
-        toml += `ignore_alpha_value = ${ignoreAlphaValue}\n`;
+        toml += `ignore_alpha = ${ignoreAlphaValue}\n`;
         // Additional layer rules
         toml += "\n[[layer_rules]]\n";
         toml += "namespace = \"selection\"\n";
@@ -352,14 +351,14 @@ Singleton {
         toml += "\n[[layer_rules]]\n";
         toml += "namespace = \"fabric\"\n";
         toml += "blur = true\n";
-        toml += "ignore_alpha_value = 0.4\n";
+        toml += "ignore_alpha = 0.4\n";
 
         toml += "\n[[layer_rules]]\n";
         toml += "namespace = \"ambxst\"\n";
         toml += "blur = true\n";
         toml += "blur_popups = true\n";
         toml += "no_anim = true\n";
-        toml += "ignore_alpha_value = 0.5\n";
+        toml += "ignore_alpha = 0.5\n";
 
         toml += "\n[[layer_rules]]\n";
         toml += "namespace = \"overview\"\n";
